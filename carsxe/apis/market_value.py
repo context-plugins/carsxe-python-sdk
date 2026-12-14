@@ -19,8 +19,8 @@ from ..core import (
 )
 from ..errors.get_market_value_error import GetMarketValueErrorBody, get_market_value_error_mapper
 from ..errors.get_market_value_v2_error import GetMarketValueV2ErrorBody, get_market_value_v2_error_mapper
-from ..models.enums.condition_get_market_value_v2 import ConditionGetMarketValueV2OrStr
-from ..models.enums.format_variant_jgsrfi import FormatVariantJgsrfiOrStr
+from ..models.enums.condition import ConditionOrStr
+from ..models.enums.format import Format, FormatOrStr
 from ..models.marketvalue_response import MarketvalueResponse
 from ..models.v2_marketvalue_response import V2MarketvalueResponse
 from ..server.server import Server
@@ -34,7 +34,7 @@ class MarketValue:
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> MarketvalueResponse:
         """Get the market value of a vehicle by VIN, including retail, trade-in and auction values.
@@ -60,7 +60,7 @@ class MarketValue:
         *,
         state: str | None = None,
         mileage: float | None = None,
-        condition: ConditionGetMarketValueV2OrStr | None = None,
+        condition: ConditionOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> V2MarketvalueResponse:
         """Get detailed market values for a VIN, including wholesale, retail and trade-in values across condition tiers,
@@ -101,7 +101,7 @@ class AsyncMarketValue:
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MarketvalueResponse:
         """Get the market value of a vehicle by VIN, including retail, trade-in and auction values.
@@ -129,7 +129,7 @@ class AsyncMarketValue:
         *,
         state: str | None = None,
         mileage: float | None = None,
-        condition: ConditionGetMarketValueV2OrStr | None = None,
+        condition: ConditionOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V2MarketvalueResponse:
         """Get detailed market values for a VIN, including wholesale, retail and trade-in values across condition tiers,
@@ -167,7 +167,7 @@ class MarketValueWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[MarketvalueResponse, GetMarketValueErrorBody]:
         """Get the market value of a vehicle by VIN, including retail, trade-in and auction values.
@@ -183,7 +183,7 @@ class MarketValueWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/marketvalue"),
-            query_params=[param[str]("vin", vin), param[FormatVariantJgsrfiOrStr | None]("format", format_)],
+            query_params=[param[str]("vin", vin), param[FormatOrStr | None]("format", format_)],
             auth_scheme=OptionalScheme(AnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=json_decoder[MarketvalueResponse],
             error_mapper=get_market_value_error_mapper,
@@ -196,7 +196,7 @@ class MarketValueWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         state: str | None = None,
         mileage: float | None = None,
-        condition: ConditionGetMarketValueV2OrStr | None = None,
+        condition: ConditionOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[V2MarketvalueResponse, GetMarketValueV2ErrorBody]:
         """Get detailed market values for a VIN, including wholesale, retail and trade-in values across condition tiers,
@@ -219,7 +219,7 @@ class MarketValueWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
                 param[str]("vin", vin),
                 param[str | None]("state", state),
                 param[float | None]("mileage", mileage),
-                param[ConditionGetMarketValueV2OrStr | None]("condition", condition),
+                param[ConditionOrStr | None]("condition", condition),
             ],
             auth_scheme=OptionalScheme(AnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=json_decoder[V2MarketvalueResponse],
@@ -233,7 +233,7 @@ class AsyncMarketValueWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MarketvalueResponse, GetMarketValueErrorBody]:
         """Get the market value of a vehicle by VIN, including retail, trade-in and auction values.
@@ -249,7 +249,7 @@ class AsyncMarketValueWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/marketvalue"),
-            query_params=[param[str]("vin", vin), param[FormatVariantJgsrfiOrStr | None]("format", format_)],
+            query_params=[param[str]("vin", vin), param[FormatOrStr | None]("format", format_)],
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=async_json_decoder[MarketvalueResponse],
             error_mapper=get_market_value_error_mapper,
@@ -262,7 +262,7 @@ class AsyncMarketValueWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         *,
         state: str | None = None,
         mileage: float | None = None,
-        condition: ConditionGetMarketValueV2OrStr | None = None,
+        condition: ConditionOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V2MarketvalueResponse, GetMarketValueV2ErrorBody]:
         """Get detailed market values for a VIN, including wholesale, retail and trade-in values across condition tiers,
@@ -285,7 +285,7 @@ class AsyncMarketValueWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
                 param[str]("vin", vin),
                 param[str | None]("state", state),
                 param[float | None]("mileage", mileage),
-                param[ConditionGetMarketValueV2OrStr | None]("condition", condition),
+                param[ConditionOrStr | None]("condition", condition),
             ],
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=async_json_decoder[V2MarketvalueResponse],

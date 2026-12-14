@@ -4,7 +4,10 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .input import Input, InputDict
-from .specs_response import SpecsResponse, SpecsResponseDict
+from .specs_response_v1_us_platedecoder_response import (
+    SpecsResponseV1UsPlatedecoderResponse,
+    SpecsResponseV1UsPlatedecoderResponseDict,
+)
 
 
 class V1UsPlatedecoderResponse(SdkBaseModel):
@@ -22,7 +25,8 @@ class V1UsPlatedecoderResponse(SdkBaseModel):
     drive_type: Optional[str] = UNSET
     fuel_type: Optional[str] = UNSET
     color: Optional[str] = UNSET
-    vehicle_specs: Optional[SpecsResponse] = UNSET
+    vehicle_specs: Optional[SpecsResponseV1UsPlatedecoderResponse] = UNSET
+    """Full vehicle specifications (only present when ``decodeVIN=true``)."""
 
 
 class V1UsPlatedecoderResponseDict(TypedDict):
@@ -40,4 +44,4 @@ class V1UsPlatedecoderResponseDict(TypedDict):
     drive_type: NotRequired[str]
     fuel_type: NotRequired[str]
     color: NotRequired[str]
-    vehicle_specs: NotRequired[SpecsResponseDict]
+    vehicle_specs: NotRequired[SpecsResponseV1UsPlatedecoderResponseDict]

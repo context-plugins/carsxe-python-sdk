@@ -6,7 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, SdkBaseModel
 
 
-class Data1(SdkBaseModel):
+class DataV1RecallsBatchSubmitResponse(SdkBaseModel):
     batch_id: Optional[str] = Field(default=UNSET, alias="batchId")
     status: Optional[str] = UNSET
     total_vins: Optional[int] = Field(default=UNSET, alias="totalVins")
@@ -16,7 +16,7 @@ class Data1(SdkBaseModel):
     requests."""
 
 
-class Data1Dict(TypedDict):
+class DataV1RecallsBatchSubmitResponseDict(TypedDict):
     batch_id: NotRequired[str]
     status: NotRequired[str]
     total_vins: NotRequired[int]

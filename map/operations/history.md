@@ -10,7 +10,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /history`
 - **Auth**: `api_key_query` OR `x402_payment`, optional — sent without a credential when none is configured
-- **Signature**: `def get_vehicle_history(vin: str, *, format_: FormatVariantJgsrfiOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_vehicle_history(vin: str, *, format_: FormatOrStr | None = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `vin`
 - **Params**: `vin` — query · `format_` — query `format`
 - **Returns (parsed)**: `HistoryResponse`
@@ -20,7 +20,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `FormatVariantJgsrfiOrStr` | `carsxe/models/enums/format_variant_jgsrfi.py` |
+| `FormatOrStr` | `carsxe/models/enums/format.py` |
 | `HistoryResponse` | `carsxe/models/history_response.py` |
 | `GetVehicleHistoryErrorBody` | `carsxe/errors/get_vehicle_history_error.py` |
 | `Error` | `carsxe/models/error.py` |

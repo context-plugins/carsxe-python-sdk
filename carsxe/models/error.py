@@ -8,10 +8,10 @@ from ..core import SdkBaseModel
 
 
 class Error(SdkBaseModel):
-    success: Literal["False"] = "False"
+    success: Literal[False] = False
     message: str
 
 
 class ErrorDict(TypedDict):
-    success: Literal["False"]
+    success: Literal[False]
     message: str

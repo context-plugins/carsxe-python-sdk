@@ -253,12 +253,12 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
 | Models (`SdkBaseModel` pydantic classes) | 42 | `carsxe/models/` |
-| Enums (`Enum` over `str`) — Python member names + wire values | 21 | `carsxe/models/enums/` |
+| Enums (`Enum` over `str`) — Python member names + wire values | 11 | `carsxe/models/enums/` |
 | Error aliases (one per Case A operation) | 21 | `carsxe/errors/` |
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; a field whose wire name differs from its Python name carries it as `Field(alias=…)` (`batch_id` ↔ `"batchId"`) — read the alias off the field rather than deriving it. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 
-Every model and enum also has an **input companion**, exported beside it from the same package (`Color` ↔ `ColorDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`Angle` ↔ `AngleOrStr`) and additionally accepts a wire value this SDK version does not know.
+Every model and enum also has an **input companion**, exported beside it from the same package (`Color` ↔ `ColorDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`AllTrimOptions` ↔ `AllTrimOptionsOrStr`) and additionally accepts a wire value this SDK version does not know.
 
 Import paths by content type (`from <package> import <Name>`):
 

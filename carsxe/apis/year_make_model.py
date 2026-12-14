@@ -23,8 +23,8 @@ from ..errors.get_year_make_model_options_error import (
     GetYearMakeModelOptionsErrorBody,
     get_year_make_model_options_error_mapper,
 )
-from ..models.enums.deepdata_get_year_make_model import DeepdataGetYearMakeModelOrStr
-from ..models.enums.dimension_get_year_make_model_options import DimensionGetYearMakeModelOptionsOrStr
+from ..models.enums.all_trim_options import AllTrimOptionsOrStr
+from ..models.enums.dimension import DimensionOrStr
 from ..models.obdcodesdecoder_response import ObdcodesdecoderResponse
 from ..models.v1_ymm_options_response import V1YmmOptionsResponse
 from ..models.v1_ymm_response import V1YmmResponse
@@ -61,7 +61,7 @@ class YearMakeModel:
         model: str,
         *,
         trim: str | None = None,
-        all_trim_options: DeepdataGetYearMakeModelOrStr | None = None,
+        all_trim_options: AllTrimOptionsOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> V1YmmResponse:
         """Look up vehicle data by year, make and model (and optionally trim) without a VIN.
@@ -91,7 +91,7 @@ class YearMakeModel:
     def get_year_make_model_options(
         self,
         *,
-        dimension: DimensionGetYearMakeModelOptionsOrStr | None = None,
+        dimension: DimensionOrStr | None = None,
         year: str | None = None,
         make: str | None = None,
         model: str | None = None,
@@ -164,7 +164,7 @@ class AsyncYearMakeModel:
         model: str,
         *,
         trim: str | None = None,
-        all_trim_options: DeepdataGetYearMakeModelOrStr | None = None,
+        all_trim_options: AllTrimOptionsOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V1YmmResponse:
         """Look up vehicle data by year, make and model (and optionally trim) without a VIN.
@@ -194,7 +194,7 @@ class AsyncYearMakeModel:
     async def get_year_make_model_options(
         self,
         *,
-        dimension: DimensionGetYearMakeModelOptionsOrStr | None = None,
+        dimension: DimensionOrStr | None = None,
         year: str | None = None,
         make: str | None = None,
         model: str | None = None,
@@ -267,7 +267,7 @@ class YearMakeModelWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
         model: str,
         *,
         trim: str | None = None,
-        all_trim_options: DeepdataGetYearMakeModelOrStr | None = None,
+        all_trim_options: AllTrimOptionsOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[V1YmmResponse, GetYearMakeModelErrorBody]:
         """Look up vehicle data by year, make and model (and optionally trim) without a VIN.
@@ -291,7 +291,7 @@ class YearMakeModelWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
                 param[str]("make", make),
                 param[str]("model", model),
                 param[str | None]("trim", trim),
-                param[DeepdataGetYearMakeModelOrStr | None]("allTrimOptions", all_trim_options),
+                param[AllTrimOptionsOrStr | None]("allTrimOptions", all_trim_options),
             ],
             auth_scheme=OptionalScheme(AnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=json_decoder[V1YmmResponse],
@@ -302,7 +302,7 @@ class YearMakeModelWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
     def get_year_make_model_options(
         self,
         *,
-        dimension: DimensionGetYearMakeModelOptionsOrStr | None = None,
+        dimension: DimensionOrStr | None = None,
         year: str | None = None,
         make: str | None = None,
         model: str | None = None,
@@ -333,7 +333,7 @@ class YearMakeModelWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
             http_method="GET",
             url_template=self._server.default("/v1/ymm-options"),
             query_params=[
-                param[DimensionGetYearMakeModelOptionsOrStr | None]("dimension", dimension),
+                param[DimensionOrStr | None]("dimension", dimension),
                 param[str | None]("year", year),
                 param[str | None]("make", make),
                 param[str | None]("model", model),
@@ -376,7 +376,7 @@ class AsyncYearMakeModelWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         model: str,
         *,
         trim: str | None = None,
-        all_trim_options: DeepdataGetYearMakeModelOrStr | None = None,
+        all_trim_options: AllTrimOptionsOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V1YmmResponse, GetYearMakeModelErrorBody]:
         """Look up vehicle data by year, make and model (and optionally trim) without a VIN.
@@ -400,7 +400,7 @@ class AsyncYearMakeModelWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
                 param[str]("make", make),
                 param[str]("model", model),
                 param[str | None]("trim", trim),
-                param[DeepdataGetYearMakeModelOrStr | None]("allTrimOptions", all_trim_options),
+                param[AllTrimOptionsOrStr | None]("allTrimOptions", all_trim_options),
             ],
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=async_json_decoder[V1YmmResponse],
@@ -411,7 +411,7 @@ class AsyncYearMakeModelWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
     async def get_year_make_model_options(
         self,
         *,
-        dimension: DimensionGetYearMakeModelOptionsOrStr | None = None,
+        dimension: DimensionOrStr | None = None,
         year: str | None = None,
         make: str | None = None,
         model: str | None = None,
@@ -442,7 +442,7 @@ class AsyncYearMakeModelWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
             http_method="GET",
             url_template=self._server.default("/v1/ymm-options"),
             query_params=[
-                param[DimensionGetYearMakeModelOptionsOrStr | None]("dimension", dimension),
+                param[DimensionOrStr | None]("dimension", dimension),
                 param[str | None]("year", year),
                 param[str | None]("make", make),
                 param[str | None]("model", model),

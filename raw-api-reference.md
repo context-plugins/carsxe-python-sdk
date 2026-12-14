@@ -91,7 +91,7 @@ match result:
 > Source: [History](carsxe/apis/history.py)
 
 <details>
-<summary><code>def get_vehicle_history(vin: str, *, format_: FormatVariantJgsrfiOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[HistoryResponse, GetVehicleHistoryErrorBody]</code></summary>
+<summary><code>def get_vehicle_history(vin: str, *, format_: FormatOrStr | None = Format.JSON, request_options: RequestOptionsOrDict | None = None) -> ApiResult[HistoryResponse, GetVehicleHistoryErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -144,7 +144,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>vin</code> | <code>str</code> | The 17 character long vehicle identification number. |
-| <code>format_</code> | <code>[FormatVariantJgsrfiOrStr](carsxe/models/enums/format_variant_jgsrfi.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>None</code> |
+| <code>format_</code> | <code>[FormatOrStr](carsxe/models/enums/format.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>Format.JSON</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](carsxe/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -182,7 +182,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Images](carsxe/apis/images.py)
 
 <details>
-<summary><code>def get_vehicle_images(make: str, model: str, *, year: str | None = None, trim: str | None = None, color: str | None = None, transparent: bool | None = None, angle: AngleGetVehicleImagesOrStr | None = None, photo_type: PhotoTypeGetVehicleImagesOrStr | None = None, size: SizeGetVehicleImagesOrStr | None = None, license_: LicenseGetVehicleImagesOrStr | None = None, format_: FormatVariantJgsrfiOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ImagesResponse, GetVehicleImagesErrorBody]</code></summary>
+<summary><code>def get_vehicle_images(make: str, model: str, *, year: str | None = None, trim: str | None = None, color: str | None = None, transparent: bool | None = None, angle: AngleOrStr | None = None, photo_type: PhotoTypeOrStr | None = None, size: SizeOrStr | None = None, license_: LicenseOrStr | None = None, format_: FormatOrStr | None = Format.JSON, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ImagesResponse, GetVehicleImagesErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -240,11 +240,11 @@ match result:
 | <code>trim</code> | <code>str \| None</code> | The vehicle trim.<br>**Default**: <code>None</code> |
 | <code>color</code> | <code>str \| None</code> | The vehicle color.<br>**Default**: <code>None</code> |
 | <code>transparent</code> | <code>bool \| None</code> | Prioritize images with transparent background. Defaults to `true`.<br>**Default**: <code>None</code> |
-| <code>angle</code> | <code>[AngleGetVehicleImagesOrStr](carsxe/models/enums/angle_get_vehicle_images.py) \| None</code> | The angle to show the car in.<br>**Default**: <code>None</code> |
-| <code>photo_type</code> | <code>[PhotoTypeGetVehicleImagesOrStr](carsxe/models/enums/photo_type_get_vehicle_images.py) \| None</code> | Request images of the interior, exterior or engine. Can only be used in conjunction with year, make, model and trim query params.<br>**Default**: <code>None</code> |
-| <code>size</code> | <code>[SizeGetVehicleImagesOrStr](carsxe/models/enums/size_get_vehicle_images.py) \| None</code> | Request images of a given size. Defaults to all sizes.<br>**Default**: <code>None</code> |
-| <code>license_</code> | <code>[LicenseGetVehicleImagesOrStr](carsxe/models/enums/license_get_vehicle_images.py) \| None</code> | Filter images by license type. Leave blank to return all images.<br>**Default**: <code>None</code> |
-| <code>format_</code> | <code>[FormatVariantJgsrfiOrStr](carsxe/models/enums/format_variant_jgsrfi.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>None</code> |
+| <code>angle</code> | <code>[AngleOrStr](carsxe/models/enums/angle.py) \| None</code> | The angle to show the car in.<br>**Default**: <code>None</code> |
+| <code>photo_type</code> | <code>[PhotoTypeOrStr](carsxe/models/enums/photo_type.py) \| None</code> | Request images of the interior, exterior or engine. Can only be used in conjunction with year, make, model and trim query params.<br>**Default**: <code>None</code> |
+| <code>size</code> | <code>[SizeOrStr](carsxe/models/enums/size.py) \| None</code> | Request images of a given size. Defaults to all sizes.<br>**Default**: <code>None</code> |
+| <code>license_</code> | <code>[LicenseOrStr](carsxe/models/enums/license.py) \| None</code> | Filter images by license type. Leave blank to return all images.<br>**Default**: <code>None</code> |
+| <code>format_</code> | <code>[FormatOrStr](carsxe/models/enums/format.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>Format.JSON</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](carsxe/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -372,7 +372,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [MarketValue](carsxe/apis/market_value.py)
 
 <details>
-<summary><code>def get_market_value(vin: str, *, format_: FormatVariantJgsrfiOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MarketvalueResponse, GetMarketValueErrorBody]</code></summary>
+<summary><code>def get_market_value(vin: str, *, format_: FormatOrStr | None = Format.JSON, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MarketvalueResponse, GetMarketValueErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -425,7 +425,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>vin</code> | <code>str</code> | The 17 character long vehicle identification number. |
-| <code>format_</code> | <code>[FormatVariantJgsrfiOrStr](carsxe/models/enums/format_variant_jgsrfi.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>None</code> |
+| <code>format_</code> | <code>[FormatOrStr](carsxe/models/enums/format.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>Format.JSON</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](carsxe/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -459,7 +459,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_market_value_v2(vin: str, *, state: str | None = None, mileage: float | None = None, condition: ConditionGetMarketValueV2OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V2MarketvalueResponse, GetMarketValueV2ErrorBody]</code></summary>
+<summary><code>def get_market_value_v2(vin: str, *, state: str | None = None, mileage: float | None = None, condition: ConditionOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V2MarketvalueResponse, GetMarketValueV2ErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -514,7 +514,7 @@ match result:
 | <code>vin</code> | <code>str</code> | The 17 character long vehicle identification number. |
 | <code>state</code> | <code>str \| None</code> | The US state of the vehicle to get the market value for.<br>**Default**: <code>None</code> |
 | <code>mileage</code> | <code>float \| None</code> | The current mileage of the vehicle used to adjust the market value. Must be a valid numeric value.<br>**Default**: <code>None</code> |
-| <code>condition</code> | <code>[ConditionGetMarketValueV2OrStr](carsxe/models/enums/condition_get_market_value_v2.py) \| None</code> | The overall condition of the vehicle.<br>**Default**: <code>None</code> |
+| <code>condition</code> | <code>[ConditionOrStr](carsxe/models/enums/condition.py) \| None</code> | The overall condition of the vehicle.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](carsxe/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -552,7 +552,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [PlateDecoder](carsxe/apis/plate_decoder.py)
 
 <details>
-<summary><code>def decode_plate(plate: str, state: str, *, country: str | None = None, format_: FormatVariantJgsrfiOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PlatedecoderResponse, DecodePlateErrorBody]</code></summary>
+<summary><code>def decode_plate(plate: str, state: str, *, country: str | None = None, format_: FormatOrStr | None = Format.JSON, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PlatedecoderResponse, DecodePlateErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -610,7 +610,7 @@ match result:
 | <code>plate</code> | <code>str</code> | The vehicle registration number or license plate number. |
 | <code>state</code> | <code>str</code> | The two letter state code (US) such as `CA` or `NY`, Australian state, or Brazil `BR`, United Kingdom `UK`, Ireland `IR`, Italy `IT`, Spain `ES`, India `IND`, Mexico `MX`, New Zealand `NZ`. |
 | <code>country</code> | <code>str \| None</code> | Country code, e.g. Australia `AU`. Optional for `US`.<br>**Default**: <code>None</code> |
-| <code>format_</code> | <code>[FormatVariantJgsrfiOrStr](carsxe/models/enums/format_variant_jgsrfi.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>None</code> |
+| <code>format_</code> | <code>[FormatOrStr](carsxe/models/enums/format.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>Format.JSON</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](carsxe/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -741,7 +741,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def decode_us_plate(plate: str, state: str, *, decode_vin: DecodeVinDecodeUsPlateOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V1UsPlatedecoderResponse, DecodeUsPlateErrorBody]</code></summary>
+<summary><code>def decode_us_plate(plate: str, state: str, *, decode_vin: DecodeVinOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V1UsPlatedecoderResponse, DecodeUsPlateErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -803,7 +803,7 @@ match result:
 | --- | --- | --- |
 | <code>plate</code> | <code>str</code> | The vehicle registration number or license plate number. |
 | <code>state</code> | <code>str</code> | Two-letter abbreviation for one of the 50 US states, the District of Columbia (`DC`), or Puerto Rico (`PR`). |
-| <code>decode_vin</code> | <code>[DecodeVinDecodeUsPlateOrStr](carsxe/models/enums/decode_vin_decode_us_plate.py) \| None</code> | Set to `true` or `1` to decode the resolved VIN and include a `vehicle_specs` object in the response (identical in shape to the Specifications endpoint response).<br>**Default**: <code>None</code> |
+| <code>decode_vin</code> | <code>[DecodeVinOrStr](carsxe/models/enums/decode_vin.py) \| None</code> | Set to `true` or `1` to decode the resolved VIN and include a `vehicle_specs` object in the response (identical in shape to the Specifications endpoint response).<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](carsxe/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1651,7 +1651,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_vehicle_specs(vin: str, *, format_: FormatVariantJgsrfiOrStr | None = None, deepdata: DeepdataGetVehicleSpecsOrStr | None = None, disable_int_vin_decoding: DisableIntVinDecodingGetVehicleSpecsOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SpecsResponse, GetVehicleSpecsErrorBody]</code></summary>
+<summary><code>def get_vehicle_specs(vin: str, *, format_: FormatOrStr | None = Format.JSON, deepdata: DeepdataOrStr | None = None, disable_int_vin_decoding: DisableIntVinDecodingOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SpecsResponse, GetVehicleSpecsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1707,9 +1707,9 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>vin</code> | <code>str</code> | The 17 character long vehicle identification number. |
-| <code>format_</code> | <code>[FormatVariantJgsrfiOrStr](carsxe/models/enums/format_variant_jgsrfi.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>None</code> |
-| <code>deepdata</code> | <code>[DeepdataGetVehicleSpecsOrStr](carsxe/models/enums/deepdata_get_vehicle_specs.py) \| None</code> | Request extra data. Set to `1` to use. Significantly slower than the regular request but retrieves additional data.<br>**Default**: <code>None</code> |
-| <code>disable_int_vin_decoding</code> | <code>[DisableIntVinDecodingGetVehicleSpecsOrStr](carsxe/models/enums/disable_int_vin_decoding_get_vehicle_specs.py) \| None</code> | Set to `1` to disable the International VIN decoding fallback and return an error instead of a potential partial response.<br>**Default**: <code>None</code> |
+| <code>format_</code> | <code>[FormatOrStr](carsxe/models/enums/format.py) \| None</code> | The format of the response. One of `json` or `xml`.<br>**Default**: <code>Format.JSON</code> |
+| <code>deepdata</code> | <code>[DeepdataOrStr](carsxe/models/enums/deepdata.py) \| None</code> | Request extra data. Set to `1` to use. Significantly slower than the regular request but retrieves additional data.<br>**Default**: <code>None</code> |
+| <code>disable_int_vin_decoding</code> | <code>[DisableIntVinDecodingOrStr](carsxe/models/enums/disable_int_vin_decoding.py) \| None</code> | Set to `1` to disable the International VIN decoding fallback and return an error instead of a potential partial response.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](carsxe/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1833,7 +1833,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_year_make_model(year: str, make: str, model: str, *, trim: str | None = None, all_trim_options: DeepdataGetYearMakeModelOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V1YmmResponse, GetYearMakeModelErrorBody]</code></summary>
+<summary><code>def get_year_make_model(year: str, make: str, model: str, *, trim: str | None = None, all_trim_options: AllTrimOptionsOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V1YmmResponse, GetYearMakeModelErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1893,7 +1893,7 @@ match result:
 | <code>make</code> | <code>str</code> | The manufacturer of the vehicle (e.g., Toyota, Ford, BMW). |
 | <code>model</code> | <code>str</code> | The specific model of the vehicle (e.g., Camry, F-150, X5). |
 | <code>trim</code> | <code>str \| None</code> | The vehicle trim (e.g., XLE, XSE).<br>**Default**: <code>None</code> |
-| <code>all_trim_options</code> | <code>[DeepdataGetYearMakeModelOrStr](carsxe/models/enums/deepdata_get_year_make_model.py) \| None</code> | Return all trim options available for the year, make and model. Set to `1` to use.<br>**Default**: <code>None</code> |
+| <code>all_trim_options</code> | <code>[AllTrimOptionsOrStr](carsxe/models/enums/all_trim_options.py) \| None</code> | Return all trim options available for the year, make and model. Set to `1` to use.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](carsxe/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1927,7 +1927,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_year_make_model_options(*, dimension: DimensionGetYearMakeModelOptionsOrStr | None = None, year: str | None = None, make: str | None = None, model: str | None = None, trim: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V1YmmOptionsResponse, GetYearMakeModelOptionsErrorBody]</code></summary>
+<summary><code>def get_year_make_model_options(*, dimension: DimensionOrStr | None = None, year: str | None = None, make: str | None = None, model: str | None = None, trim: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V1YmmOptionsResponse, GetYearMakeModelOptionsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1979,7 +1979,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>dimension</code> | <code>[DimensionGetYearMakeModelOptionsOrStr](carsxe/models/enums/dimension_get_year_make_model_options.py) \| None</code> | Return exactly this array when required filters are present. If omitted, the response is inferred automatically from `make`/`model`/`year`.<br>**Default**: <code>None</code> |
+| <code>dimension</code> | <code>[DimensionOrStr](carsxe/models/enums/dimension.py) \| None</code> | Return exactly this array when required filters are present. If omitted, the response is inferred automatically from `make`/`model`/`year`.<br>**Default**: <code>None</code> |
 | <code>year</code> | <code>str \| None</code> | Filter to a specific manufacturing year. Required when filtering by `model` without `make`.<br>**Default**: <code>None</code> |
 | <code>make</code> | <code>str \| None</code> | Filter to a specific manufacturer (e.g., Toyota, Ford, Lexus). Required for `dimension=models`.<br>**Default**: <code>None</code> |
 | <code>model</code> | <code>str \| None</code> | Filter to a specific model (e.g., Camry, F-150, LX). Required for `dimension=trims` and for `dimension=variants` unless both `year` and `make` are set.<br>**Default**: <code>None</code> |

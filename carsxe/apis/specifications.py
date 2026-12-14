@@ -22,9 +22,9 @@ from ..errors.get_international_vin_decoder_error import (
     get_international_vin_decoder_error_mapper,
 )
 from ..errors.get_vehicle_specs_error import GetVehicleSpecsErrorBody, get_vehicle_specs_error_mapper
-from ..models.enums.deepdata_get_vehicle_specs import DeepdataGetVehicleSpecsOrStr
-from ..models.enums.disable_int_vin_decoding_get_vehicle_specs import DisableIntVinDecodingGetVehicleSpecsOrStr
-from ..models.enums.format_variant_jgsrfi import FormatVariantJgsrfiOrStr
+from ..models.enums.deepdata import DeepdataOrStr
+from ..models.enums.disable_int_vin_decoding import DisableIntVinDecodingOrStr
+from ..models.enums.format import Format, FormatOrStr
 from ..models.specs_response import SpecsResponse
 from ..models.v1_international_vin_decoder_response import V1InternationalVinDecoderResponse
 from ..server.server import Server
@@ -57,9 +57,9 @@ class Specifications:
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
-        deepdata: DeepdataGetVehicleSpecsOrStr | None = None,
-        disable_int_vin_decoding: DisableIntVinDecodingGetVehicleSpecsOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
+        deepdata: DeepdataOrStr | None = None,
+        disable_int_vin_decoding: DisableIntVinDecodingOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> SpecsResponse:
         """Decode a 17-character VIN and return detailed vehicle specifications, including attributes, colors, equipment
@@ -125,9 +125,9 @@ class AsyncSpecifications:
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
-        deepdata: DeepdataGetVehicleSpecsOrStr | None = None,
-        disable_int_vin_decoding: DisableIntVinDecodingGetVehicleSpecsOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
+        deepdata: DeepdataOrStr | None = None,
+        disable_int_vin_decoding: DisableIntVinDecodingOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SpecsResponse:
         """Decode a 17-character VIN and return detailed vehicle specifications, including attributes, colors, equipment
@@ -193,9 +193,9 @@ class SpecificationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
-        deepdata: DeepdataGetVehicleSpecsOrStr | None = None,
-        disable_int_vin_decoding: DisableIntVinDecodingGetVehicleSpecsOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
+        deepdata: DeepdataOrStr | None = None,
+        disable_int_vin_decoding: DisableIntVinDecodingOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[SpecsResponse, GetVehicleSpecsErrorBody]:
         """Decode a 17-character VIN and return detailed vehicle specifications, including attributes, colors, equipment
@@ -219,11 +219,9 @@ class SpecificationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             url_template=self._server.default("/specs"),
             query_params=[
                 param[str]("vin", vin),
-                param[FormatVariantJgsrfiOrStr | None]("format", format_),
-                param[DeepdataGetVehicleSpecsOrStr | None]("deepdata", deepdata),
-                param[DisableIntVinDecodingGetVehicleSpecsOrStr | None](
-                    "disableIntVINDecoding", disable_int_vin_decoding
-                ),
+                param[FormatOrStr | None]("format", format_),
+                param[DeepdataOrStr | None]("deepdata", deepdata),
+                param[DisableIntVinDecodingOrStr | None]("disableIntVINDecoding", disable_int_vin_decoding),
             ],
             auth_scheme=OptionalScheme(AnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=json_decoder[SpecsResponse],
@@ -259,9 +257,9 @@ class AsyncSpecificationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
-        deepdata: DeepdataGetVehicleSpecsOrStr | None = None,
-        disable_int_vin_decoding: DisableIntVinDecodingGetVehicleSpecsOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
+        deepdata: DeepdataOrStr | None = None,
+        disable_int_vin_decoding: DisableIntVinDecodingOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SpecsResponse, GetVehicleSpecsErrorBody]:
         """Decode a 17-character VIN and return detailed vehicle specifications, including attributes, colors, equipment
@@ -285,11 +283,9 @@ class AsyncSpecificationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default("/specs"),
             query_params=[
                 param[str]("vin", vin),
-                param[FormatVariantJgsrfiOrStr | None]("format", format_),
-                param[DeepdataGetVehicleSpecsOrStr | None]("deepdata", deepdata),
-                param[DisableIntVinDecodingGetVehicleSpecsOrStr | None](
-                    "disableIntVINDecoding", disable_int_vin_decoding
-                ),
+                param[FormatOrStr | None]("format", format_),
+                param[DeepdataOrStr | None]("deepdata", deepdata),
+                param[DisableIntVinDecodingOrStr | None]("disableIntVINDecoding", disable_int_vin_decoding),
             ],
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=async_json_decoder[SpecsResponse],

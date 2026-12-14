@@ -29,7 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/ymm`
 - **Auth**: `api_key_query` OR `x402_payment`, optional — sent without a credential when none is configured
-- **Signature**: `def get_year_make_model(year: str, make: str, model: str, *, trim: str | None = None, all_trim_options: DeepdataGetYearMakeModelOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_year_make_model(year: str, make: str, model: str, *, trim: str | None = None, all_trim_options: AllTrimOptionsOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `year`, `make`, `model`
 - **Params**: `year` — query · `make` — query · `model` — query · `trim` — query · `all_trim_options` — query `allTrimOptions`
 - **Returns (parsed)**: `V1YmmResponse`
@@ -39,7 +39,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeepdataGetYearMakeModelOrStr` | `carsxe/models/enums/deepdata_get_year_make_model.py` |
+| `AllTrimOptionsOrStr` | `carsxe/models/enums/all_trim_options.py` |
 | `V1YmmResponse` | `carsxe/models/v1_ymm_response.py` |
 | `GetYearMakeModelErrorBody` | `carsxe/errors/get_year_make_model_error.py` |
 | `Error` | `carsxe/models/error.py` |
@@ -49,7 +49,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/ymm-options`
 - **Auth**: `api_key_query` OR `x402_payment`, optional — sent without a credential when none is configured
-- **Signature**: `def get_year_make_model_options(*, dimension: DimensionGetYearMakeModelOptionsOrStr | None = None, year: str | None = None, make: str | None = None, model: str | None = None, trim: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_year_make_model_options(*, dimension: DimensionOrStr | None = None, year: str | None = None, make: str | None = None, model: str | None = None, trim: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `dimension` — query · `year` — query · `make` — query · `model` — query · `trim` — query
 - **Returns (parsed)**: `V1YmmOptionsResponse`
 - **Returns (raw)**: `ApiResult[V1YmmOptionsResponse, GetYearMakeModelOptionsErrorBody]`
@@ -58,7 +58,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DimensionGetYearMakeModelOptionsOrStr` | `carsxe/models/enums/dimension_get_year_make_model_options.py` |
+| `DimensionOrStr` | `carsxe/models/enums/dimension.py` |
 | `V1YmmOptionsResponse` | `carsxe/models/v1_ymm_options_response.py` |
 | `GetYearMakeModelOptionsErrorBody` | `carsxe/errors/get_year_make_model_options_error.py` |
 | `Error` | `carsxe/models/error.py` |

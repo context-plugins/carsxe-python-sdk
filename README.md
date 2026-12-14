@@ -9,7 +9,7 @@ The Carsxe SDK for Python provides access to the Carsxe REST APIs from Python ap
 > **[SDK map](sdk-map.md)** -- a lookup index of the SDK's entire Python surface. Consult it before
 > scanning the source tree; details under [SDK map](#sdk-map).
 
-CarsXE is a vehicle data API platform offering VIN decoding, vehicle specifications, market value, license plate decoding, vehicle recalls and related lookups. All endpoints accept an API key as a query string parameter `key`., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC., CarsXE is a B2B vehicle data API by PiWaves, LLC.
+CarsXE is a vehicle data API platform offering VIN decoding, vehicle specifications, market value, license plate decoding, vehicle recalls and related lookups. All endpoints accept an API key as a query string parameter `key`.
 
 ---
 

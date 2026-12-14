@@ -29,7 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /specs`
 - **Auth**: `api_key_query` OR `x402_payment`, optional — sent without a credential when none is configured
-- **Signature**: `def get_vehicle_specs(vin: str, *, format_: FormatVariantJgsrfiOrStr | None = None, deepdata: DeepdataGetVehicleSpecsOrStr | None = None, disable_int_vin_decoding: DisableIntVinDecodingGetVehicleSpecsOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_vehicle_specs(vin: str, *, format_: FormatOrStr | None = Format.JSON, deepdata: DeepdataOrStr | None = None, disable_int_vin_decoding: DisableIntVinDecodingOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `vin`
 - **Params**: `vin` — query · `format_` — query `format` · `deepdata` — query · `disable_int_vin_decoding` — query `disableIntVINDecoding`
 - **Returns (parsed)**: `SpecsResponse`
@@ -39,9 +39,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `FormatVariantJgsrfiOrStr` | `carsxe/models/enums/format_variant_jgsrfi.py` |
-| `DeepdataGetVehicleSpecsOrStr` | `carsxe/models/enums/deepdata_get_vehicle_specs.py` |
-| `DisableIntVinDecodingGetVehicleSpecsOrStr` | `carsxe/models/enums/disable_int_vin_decoding_get_vehicle_specs.py` |
+| `FormatOrStr` | `carsxe/models/enums/format.py` |
+| `DeepdataOrStr` | `carsxe/models/enums/deepdata.py` |
+| `DisableIntVinDecodingOrStr` | `carsxe/models/enums/disable_int_vin_decoding.py` |
 | `SpecsResponse` | `carsxe/models/specs_response.py` |
 | `GetVehicleSpecsErrorBody` | `carsxe/errors/get_vehicle_specs_error.py` |
 | `Error` | `carsxe/models/error.py` |

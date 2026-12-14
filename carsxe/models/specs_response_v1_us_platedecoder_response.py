@@ -9,7 +9,7 @@ from .color import Color, ColorDict
 from .warranty import Warranty, WarrantyDict
 
 
-class SpecsResponse1(SdkBaseModel):
+class SpecsResponseV1UsPlatedecoderResponse(SdkBaseModel):
     """Full vehicle specifications (only present when ``decodeVIN=true``)."""
 
     success: Optional[bool] = UNSET
@@ -34,7 +34,7 @@ class SpecsResponse1(SdkBaseModel):
     """More information on the vehicle from the deep data search (present when ``deepdata=1``)."""
 
 
-class SpecsResponse1Dict(TypedDict):
+class SpecsResponseV1UsPlatedecoderResponseDict(TypedDict):
     success: NotRequired[bool]
     input: NotRequired[dict[str, Any]]
     timestamp: NotRequired[str]

@@ -18,11 +18,11 @@ from ..core import (
     unwrap,
 )
 from ..errors.get_vehicle_images_error import GetVehicleImagesErrorBody, get_vehicle_images_error_mapper
-from ..models.enums.angle_get_vehicle_images import AngleGetVehicleImagesOrStr
-from ..models.enums.format_variant_jgsrfi import FormatVariantJgsrfiOrStr
-from ..models.enums.license_get_vehicle_images import LicenseGetVehicleImagesOrStr
-from ..models.enums.photo_type_get_vehicle_images import PhotoTypeGetVehicleImagesOrStr
-from ..models.enums.size_get_vehicle_images import SizeGetVehicleImagesOrStr
+from ..models.enums.angle import AngleOrStr
+from ..models.enums.format import Format, FormatOrStr
+from ..models.enums.license import LicenseOrStr
+from ..models.enums.photo_type import PhotoTypeOrStr
+from ..models.enums.size import SizeOrStr
 from ..models.images_response import ImagesResponse
 from ..server.server import Server
 
@@ -40,11 +40,11 @@ class Images:
         trim: str | None = None,
         color: str | None = None,
         transparent: bool | None = None,
-        angle: AngleGetVehicleImagesOrStr | None = None,
-        photo_type: PhotoTypeGetVehicleImagesOrStr | None = None,
-        size: SizeGetVehicleImagesOrStr | None = None,
-        license_: LicenseGetVehicleImagesOrStr | None = None,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        angle: AngleOrStr | None = None,
+        photo_type: PhotoTypeOrStr | None = None,
+        size: SizeOrStr | None = None,
+        license_: LicenseOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ImagesResponse:
         """Retrieve images of a vehicle by make, model and other filters.
@@ -107,11 +107,11 @@ class AsyncImages:
         trim: str | None = None,
         color: str | None = None,
         transparent: bool | None = None,
-        angle: AngleGetVehicleImagesOrStr | None = None,
-        photo_type: PhotoTypeGetVehicleImagesOrStr | None = None,
-        size: SizeGetVehicleImagesOrStr | None = None,
-        license_: LicenseGetVehicleImagesOrStr | None = None,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        angle: AngleOrStr | None = None,
+        photo_type: PhotoTypeOrStr | None = None,
+        size: SizeOrStr | None = None,
+        license_: LicenseOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ImagesResponse:
         """Retrieve images of a vehicle by make, model and other filters.
@@ -171,11 +171,11 @@ class ImagesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         trim: str | None = None,
         color: str | None = None,
         transparent: bool | None = None,
-        angle: AngleGetVehicleImagesOrStr | None = None,
-        photo_type: PhotoTypeGetVehicleImagesOrStr | None = None,
-        size: SizeGetVehicleImagesOrStr | None = None,
-        license_: LicenseGetVehicleImagesOrStr | None = None,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        angle: AngleOrStr | None = None,
+        photo_type: PhotoTypeOrStr | None = None,
+        size: SizeOrStr | None = None,
+        license_: LicenseOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ImagesResponse, GetVehicleImagesErrorBody]:
         """Retrieve images of a vehicle by make, model and other filters.
@@ -208,11 +208,11 @@ class ImagesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str | None]("trim", trim),
                 param[str | None]("color", color),
                 param[bool | None]("transparent", transparent),
-                param[AngleGetVehicleImagesOrStr | None]("angle", angle),
-                param[PhotoTypeGetVehicleImagesOrStr | None]("photoType", photo_type),
-                param[SizeGetVehicleImagesOrStr | None]("size", size),
-                param[LicenseGetVehicleImagesOrStr | None]("license", license_),
-                param[FormatVariantJgsrfiOrStr | None]("format", format_),
+                param[AngleOrStr | None]("angle", angle),
+                param[PhotoTypeOrStr | None]("photoType", photo_type),
+                param[SizeOrStr | None]("size", size),
+                param[LicenseOrStr | None]("license", license_),
+                param[FormatOrStr | None]("format", format_),
             ],
             auth_scheme=OptionalScheme(AnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=json_decoder[ImagesResponse],
@@ -231,11 +231,11 @@ class AsyncImagesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         trim: str | None = None,
         color: str | None = None,
         transparent: bool | None = None,
-        angle: AngleGetVehicleImagesOrStr | None = None,
-        photo_type: PhotoTypeGetVehicleImagesOrStr | None = None,
-        size: SizeGetVehicleImagesOrStr | None = None,
-        license_: LicenseGetVehicleImagesOrStr | None = None,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        angle: AngleOrStr | None = None,
+        photo_type: PhotoTypeOrStr | None = None,
+        size: SizeOrStr | None = None,
+        license_: LicenseOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ImagesResponse, GetVehicleImagesErrorBody]:
         """Retrieve images of a vehicle by make, model and other filters.
@@ -268,11 +268,11 @@ class AsyncImagesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[str | None]("trim", trim),
                 param[str | None]("color", color),
                 param[bool | None]("transparent", transparent),
-                param[AngleGetVehicleImagesOrStr | None]("angle", angle),
-                param[PhotoTypeGetVehicleImagesOrStr | None]("photoType", photo_type),
-                param[SizeGetVehicleImagesOrStr | None]("size", size),
-                param[LicenseGetVehicleImagesOrStr | None]("license", license_),
-                param[FormatVariantJgsrfiOrStr | None]("format", format_),
+                param[AngleOrStr | None]("angle", angle),
+                param[PhotoTypeOrStr | None]("photoType", photo_type),
+                param[SizeOrStr | None]("size", size),
+                param[LicenseOrStr | None]("license", license_),
+                param[FormatOrStr | None]("format", format_),
             ],
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=async_json_decoder[ImagesResponse],

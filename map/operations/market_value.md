@@ -10,7 +10,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /marketvalue`
 - **Auth**: `api_key_query` OR `x402_payment`, optional — sent without a credential when none is configured
-- **Signature**: `def get_market_value(vin: str, *, format_: FormatVariantJgsrfiOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_market_value(vin: str, *, format_: FormatOrStr | None = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `vin`
 - **Params**: `vin` — query · `format_` — query `format`
 - **Returns (parsed)**: `MarketvalueResponse`
@@ -20,7 +20,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `FormatVariantJgsrfiOrStr` | `carsxe/models/enums/format_variant_jgsrfi.py` |
+| `FormatOrStr` | `carsxe/models/enums/format.py` |
 | `MarketvalueResponse` | `carsxe/models/marketvalue_response.py` |
 | `GetMarketValueErrorBody` | `carsxe/errors/get_market_value_error.py` |
 | `Error` | `carsxe/models/error.py` |
@@ -30,7 +30,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v2/marketvalue`
 - **Auth**: `api_key_query` OR `x402_payment`, optional — sent without a credential when none is configured
-- **Signature**: `def get_market_value_v2(vin: str, *, state: str | None = None, mileage: float | None = None, condition: ConditionGetMarketValueV2OrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_market_value_v2(vin: str, *, state: str | None = None, mileage: float | None = None, condition: ConditionOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `vin`
 - **Params**: `vin` — query · `state` — query · `mileage` — query · `condition` — query
 - **Returns (parsed)**: `V2MarketvalueResponse`
@@ -40,7 +40,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ConditionGetMarketValueV2OrStr` | `carsxe/models/enums/condition_get_market_value_v2.py` |
+| `ConditionOrStr` | `carsxe/models/enums/condition.py` |
 | `V2MarketvalueResponse` | `carsxe/models/v2_marketvalue_response.py` |
 | `GetMarketValueV2ErrorBody` | `carsxe/errors/get_market_value_v2_error.py` |
 | `Error` | `carsxe/models/error.py` |

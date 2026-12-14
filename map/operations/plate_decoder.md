@@ -10,7 +10,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /platedecoder`
 - **Auth**: `api_key_query` OR `x402_payment`, optional — sent without a credential when none is configured
-- **Signature**: `def decode_plate(plate: str, state: str, *, country: str | None = None, format_: FormatVariantJgsrfiOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def decode_plate(plate: str, state: str, *, country: str | None = None, format_: FormatOrStr | None = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `plate`, `state`
 - **Params**: `plate` — query · `state` — query · `country` — query · `format_` — query `format`
 - **Returns (parsed)**: `PlatedecoderResponse`
@@ -20,7 +20,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `FormatVariantJgsrfiOrStr` | `carsxe/models/enums/format_variant_jgsrfi.py` |
+| `FormatOrStr` | `carsxe/models/enums/format.py` |
 | `PlatedecoderResponse` | `carsxe/models/platedecoder_response.py` |
 | `DecodePlateErrorBody` | `carsxe/errors/decode_plate_error.py` |
 | `Error` | `carsxe/models/error.py` |
@@ -49,7 +49,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/us-platedecoder`
 - **Auth**: `api_key_query` OR `x402_payment`, optional — sent without a credential when none is configured
-- **Signature**: `def decode_us_plate(plate: str, state: str, *, decode_vin: DecodeVinDecodeUsPlateOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def decode_us_plate(plate: str, state: str, *, decode_vin: DecodeVinOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `plate`, `state`
 - **Params**: `plate` — query · `state` — query · `decode_vin` — query `decodeVIN`
 - **Returns (parsed)**: `V1UsPlatedecoderResponse`
@@ -59,7 +59,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DecodeVinDecodeUsPlateOrStr` | `carsxe/models/enums/decode_vin_decode_us_plate.py` |
+| `DecodeVinOrStr` | `carsxe/models/enums/decode_vin.py` |
 | `V1UsPlatedecoderResponse` | `carsxe/models/v1_us_platedecoder_response.py` |
 | `DecodeUsPlateErrorBody` | `carsxe/errors/decode_us_plate_error.py` |
 | `Error` | `carsxe/models/error.py` |

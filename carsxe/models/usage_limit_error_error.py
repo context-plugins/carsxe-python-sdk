@@ -9,12 +9,12 @@ from .usage import Usage, UsageDict
 
 
 class UsageLimitErrorError(SdkBaseModel):
-    success: Literal["False"] = "False"
+    success: Literal[False] = False
     message: str
     usage: Optional[Usage] = UNSET
 
 
 class UsageLimitErrorErrorDict(TypedDict):
-    success: Literal["False"]
+    success: Literal[False]
     message: str
     usage: NotRequired[UsageDict]

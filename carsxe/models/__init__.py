@@ -1,25 +1,37 @@
 from . import enums
 from .color import Color, ColorDict
 from .data import Data, DataDict
-from .data1 import Data1, Data1Dict
-from .data2 import Data2, Data2Dict
-from .data3 import Data3, Data3Dict
+from .data_v1_recalls_batch_results_response import (
+    DataV1RecallsBatchResultsResponse,
+    DataV1RecallsBatchResultsResponseDict,
+)
+from .data_v1_recalls_batch_status_response import (
+    DataV1RecallsBatchStatusResponse,
+    DataV1RecallsBatchStatusResponseDict,
+)
+from .data_v1_recalls_batch_submit_response import (
+    DataV1RecallsBatchSubmitResponse,
+    DataV1RecallsBatchSubmitResponseDict,
+)
 from .error import Error, ErrorDict
 from .error_error import ErrorError, ErrorErrorDict
 from .history_response import HistoryResponse, HistoryResponseDict
 from .image import Image, ImageDict
 from .images_response import ImagesResponse, ImagesResponseDict
 from .input import Input, InputDict
-from .input1 import Input1, Input1Dict
+from .input_cars_xe_recalls_api import InputCarsXeRecallsApi, InputCarsXeRecallsApiDict
 from .marketvalue_response import MarketvalueResponse, MarketvalueResponseDict
 from .obdcodesdecoder_response import ObdcodesdecoderResponse, ObdcodesdecoderResponseDict
 from .platedecoder_response import PlatedecoderResponse, PlatedecoderResponseDict
 from .platerecognition_request import PlaterecognitionRequest, PlaterecognitionRequestDict
 from .platerecognition_response import PlaterecognitionResponse, PlaterecognitionResponseDict
 from .result import Result, ResultDict
-from .result1 import Result1, Result1Dict
+from .result_cars_xe_recognition_api import ResultCarsXeRecognitionApi, ResultCarsXeRecognitionApiDict
 from .specs_response import SpecsResponse, SpecsResponseDict
-from .specs_response1 import SpecsResponse1, SpecsResponse1Dict
+from .specs_response_v1_us_platedecoder_response import (
+    SpecsResponseV1UsPlatedecoderResponse,
+    SpecsResponseV1UsPlatedecoderResponseDict,
+)
 from .success_envelope import SuccessEnvelope, SuccessEnvelopeDict
 from .trade_in_value import TradeInValue, TradeInValueDict
 from .usage import Usage, UsageDict
@@ -50,13 +62,13 @@ __all__ = [
     "Color",
     "ColorDict",
     "Data",
-    "Data1",
-    "Data1Dict",
-    "Data2",
-    "Data2Dict",
-    "Data3",
-    "Data3Dict",
     "DataDict",
+    "DataV1RecallsBatchResultsResponse",
+    "DataV1RecallsBatchResultsResponseDict",
+    "DataV1RecallsBatchStatusResponse",
+    "DataV1RecallsBatchStatusResponseDict",
+    "DataV1RecallsBatchSubmitResponse",
+    "DataV1RecallsBatchSubmitResponseDict",
     "Error",
     "ErrorDict",
     "ErrorError",
@@ -68,8 +80,8 @@ __all__ = [
     "ImagesResponse",
     "ImagesResponseDict",
     "Input",
-    "Input1",
-    "Input1Dict",
+    "InputCarsXeRecallsApi",
+    "InputCarsXeRecallsApiDict",
     "InputDict",
     "MarketvalueResponse",
     "MarketvalueResponseDict",
@@ -82,13 +94,13 @@ __all__ = [
     "PlaterecognitionResponse",
     "PlaterecognitionResponseDict",
     "Result",
-    "Result1",
-    "Result1Dict",
+    "ResultCarsXeRecognitionApi",
+    "ResultCarsXeRecognitionApiDict",
     "ResultDict",
     "SpecsResponse",
-    "SpecsResponse1",
-    "SpecsResponse1Dict",
     "SpecsResponseDict",
+    "SpecsResponseV1UsPlatedecoderResponse",
+    "SpecsResponseV1UsPlatedecoderResponseDict",
     "SuccessEnvelope",
     "SuccessEnvelopeDict",
     "TradeInValue",

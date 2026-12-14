@@ -8,11 +8,11 @@ from ..core import UNSET, Optional, SdkBaseModel
 from .result import Result, ResultDict
 
 
-class Data3(SdkBaseModel):
+class DataV1RecallsBatchResultsResponse(SdkBaseModel):
     job: Optional[dict[str, Any]] = UNSET
     results: Optional[list[Result]] = UNSET
 
 
-class Data3Dict(TypedDict):
+class DataV1RecallsBatchResultsResponseDict(TypedDict):
     job: NotRequired[dict[str, Any]]
     results: NotRequired[list[ResultDict]]

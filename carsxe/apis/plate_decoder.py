@@ -20,8 +20,8 @@ from ..core import (
 from ..errors.decode_plate_error import DecodePlateErrorBody, decode_plate_error_mapper
 from ..errors.decode_plate_v2_error import DecodePlateV2ErrorBody, decode_plate_v2_error_mapper
 from ..errors.decode_us_plate_error import DecodeUsPlateErrorBody, decode_us_plate_error_mapper
-from ..models.enums.decode_vin_decode_us_plate import DecodeVinDecodeUsPlateOrStr
-from ..models.enums.format_variant_jgsrfi import FormatVariantJgsrfiOrStr
+from ..models.enums.decode_vin import DecodeVinOrStr
+from ..models.enums.format import Format, FormatOrStr
 from ..models.platedecoder_response import PlatedecoderResponse
 from ..models.v1_us_platedecoder_response import V1UsPlatedecoderResponse
 from ..models.v2_platedecoder_response import V2PlatedecoderResponse
@@ -38,7 +38,7 @@ class PlateDecoder:
         state: str,
         *,
         country: str | None = None,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> PlatedecoderResponse:
         """Decode a license plate into vehicle data. Internally proxies to the v2 plate decoder. The ``state`` parameter
@@ -123,7 +123,7 @@ class PlateDecoder:
         plate: str,
         state: str,
         *,
-        decode_vin: DecodeVinDecodeUsPlateOrStr | None = None,
+        decode_vin: DecodeVinOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> V1UsPlatedecoderResponse:
         """Look up a US vehicle by license plate number and state. Returns the VIN, year, make, model, trim, engine,
@@ -170,7 +170,7 @@ class AsyncPlateDecoder:
         state: str,
         *,
         country: str | None = None,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PlatedecoderResponse:
         """Decode a license plate into vehicle data. Internally proxies to the v2 plate decoder. The ``state`` parameter
@@ -255,7 +255,7 @@ class AsyncPlateDecoder:
         plate: str,
         state: str,
         *,
-        decode_vin: DecodeVinDecodeUsPlateOrStr | None = None,
+        decode_vin: DecodeVinOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V1UsPlatedecoderResponse:
         """Look up a US vehicle by license plate number and state. Returns the VIN, year, make, model, trim, engine,
@@ -299,7 +299,7 @@ class PlateDecoderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         state: str,
         *,
         country: str | None = None,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[PlatedecoderResponse, DecodePlateErrorBody]:
         """Decode a license plate into vehicle data. Internally proxies to the v2 plate decoder. The ``state`` parameter
@@ -325,7 +325,7 @@ class PlateDecoderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str]("plate", plate),
                 param[str]("state", state),
                 param[str | None]("country", country),
-                param[FormatVariantJgsrfiOrStr | None]("format", format_),
+                param[FormatOrStr | None]("format", format_),
             ],
             auth_scheme=OptionalScheme(AnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=json_decoder[PlatedecoderResponse],
@@ -386,7 +386,7 @@ class PlateDecoderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         plate: str,
         state: str,
         *,
-        decode_vin: DecodeVinDecodeUsPlateOrStr | None = None,
+        decode_vin: DecodeVinOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[V1UsPlatedecoderResponse, DecodeUsPlateErrorBody]:
         """Look up a US vehicle by license plate number and state. Returns the VIN, year, make, model, trim, engine,
@@ -413,7 +413,7 @@ class PlateDecoderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             query_params=[
                 param[str]("plate", plate),
                 param[str]("state", state),
-                param[DecodeVinDecodeUsPlateOrStr | None]("decodeVIN", decode_vin),
+                param[DecodeVinOrStr | None]("decodeVIN", decode_vin),
             ],
             auth_scheme=OptionalScheme(AnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=json_decoder[V1UsPlatedecoderResponse],
@@ -429,7 +429,7 @@ class AsyncPlateDecoderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         state: str,
         *,
         country: str | None = None,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PlatedecoderResponse, DecodePlateErrorBody]:
         """Decode a license plate into vehicle data. Internally proxies to the v2 plate decoder. The ``state`` parameter
@@ -455,7 +455,7 @@ class AsyncPlateDecoderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str]("plate", plate),
                 param[str]("state", state),
                 param[str | None]("country", country),
-                param[FormatVariantJgsrfiOrStr | None]("format", format_),
+                param[FormatOrStr | None]("format", format_),
             ],
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=async_json_decoder[PlatedecoderResponse],
@@ -516,7 +516,7 @@ class AsyncPlateDecoderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         plate: str,
         state: str,
         *,
-        decode_vin: DecodeVinDecodeUsPlateOrStr | None = None,
+        decode_vin: DecodeVinOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V1UsPlatedecoderResponse, DecodeUsPlateErrorBody]:
         """Look up a US vehicle by license plate number and state. Returns the VIN, year, make, model, trim, engine,
@@ -543,7 +543,7 @@ class AsyncPlateDecoderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             query_params=[
                 param[str]("plate", plate),
                 param[str]("state", state),
-                param[DecodeVinDecodeUsPlateOrStr | None]("decodeVIN", decode_vin),
+                param[DecodeVinOrStr | None]("decodeVIN", decode_vin),
             ],
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=async_json_decoder[V1UsPlatedecoderResponse],

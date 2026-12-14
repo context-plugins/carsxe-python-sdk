@@ -18,7 +18,7 @@ from ..core import (
     unwrap,
 )
 from ..errors.get_vehicle_history_error import GetVehicleHistoryErrorBody, get_vehicle_history_error_mapper
-from ..models.enums.format_variant_jgsrfi import FormatVariantJgsrfiOrStr
+from ..models.enums.format import Format, FormatOrStr
 from ..models.history_response import HistoryResponse
 from ..server.server import Server
 
@@ -31,7 +31,7 @@ class History:
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> HistoryResponse:
         """Retrieve a vehicle history report by VIN, including title, brand, junk/salvage and insurance records.
@@ -67,7 +67,7 @@ class AsyncHistory:
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> HistoryResponse:
         """Retrieve a vehicle history report by VIN, including title, brand, junk/salvage and insurance records.
@@ -100,7 +100,7 @@ class HistoryWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[HistoryResponse, GetVehicleHistoryErrorBody]:
         """Retrieve a vehicle history report by VIN, including title, brand, junk/salvage and insurance records.
@@ -116,7 +116,7 @@ class HistoryWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/history"),
-            query_params=[param[str]("vin", vin), param[FormatVariantJgsrfiOrStr | None]("format", format_)],
+            query_params=[param[str]("vin", vin), param[FormatOrStr | None]("format", format_)],
             auth_scheme=OptionalScheme(AnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=json_decoder[HistoryResponse],
             error_mapper=get_vehicle_history_error_mapper,
@@ -129,7 +129,7 @@ class AsyncHistoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         vin: str,
         *,
-        format_: FormatVariantJgsrfiOrStr | None = None,
+        format_: FormatOrStr | None = Format.JSON,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[HistoryResponse, GetVehicleHistoryErrorBody]:
         """Retrieve a vehicle history report by VIN, including title, brand, junk/salvage and insurance records.
@@ -145,7 +145,7 @@ class AsyncHistoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/history"),
-            query_params=[param[str]("vin", vin), param[FormatVariantJgsrfiOrStr | None]("format", format_)],
+            query_params=[param[str]("vin", vin), param[FormatOrStr | None]("format", format_)],
             auth_scheme=AsyncOptionalScheme(AsyncAnySchemes(self._auth.api_key_query, self._auth.x402_payment)),
             decoder=async_json_decoder[HistoryResponse],
             error_mapper=get_vehicle_history_error_mapper,
